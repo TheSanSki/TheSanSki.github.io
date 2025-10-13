@@ -1,1 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browser Fingerprint Detector</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fingerprintjs2/2.1.0/fingerprint2.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    
+</head>
+<body>
+    <div class="container">
+        <h1>Browser Fingerprint Uniqueness Analyzer</h1>
+        <p class="subtitle"></p>
 
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p>Collecting browser data...</p>
+        </div>
+
+        <div id="result" style="display: none;">
+            <div class="uniqueness-score">
+                <div class="score-label">OVERALL UNIQUENESS SCORE</div>
+                <div class="score-value" id="uniquenessScore">--</div>
+                <div class="score-label">Total Entropy Bits</div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-value" id="totalComponents">0</div>
+                    <div class="stat-label">Components</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="uniquenessPercent">0%</div>
+                    <div class="stat-label">Uniqueness</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="trackingRisk">Low</div>
+                    <div class="stat-label">Tracking Risk</div>
+                </div>
+            </div>
+
+            <div class="fingerprint-display">
+                <div class="fingerprint-label">Your Browser Fingerprint Hash:</div>
+                <div class="fingerprint-hash" id="fingerprintHash">Calculating...</div>
+            </div>
+
+            <div class="charts-container">
+                <div class="chart-card">
+                    <div class="chart-title">Component Uniqueness Radar</div>
+                    <canvas id="radarChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-title">Entropy Distribution</div>
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+
+            <h3 style="margin-bottom: 15px; color: #333;">Detected Browser Characteristics:</h3>
+            <div class="details-grid" id="detailsGrid"></div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button onclick="regenerateFingerprint()">🔄 Regenerate Analysis</button>
+            </div>
+        </div>
+    </div>
+
+    
+
+<script>
+let barChart, radarChart; 
+function calcEntropy(n){
+    const str = String(n);
+    const newchar = new Set(str).size;
+    const len = str.length;
+
+    if(Array.isArray(n)){
+        return Math.log2(n.length+1)*2;
+    }
+    return Math.min(Math.log2(newchar)*Math.log2(len + 1), 16);
+}
+
+function fingerprinting(){
+    const load = document.getElementById('loading');
+    const result = document.getElementById('result');
+    load.style.display = 'block';
+    result.style.display = 'none';
+
+
+    setTimeout(()=>{
+        if(window.Fingerprint2){
+            Fingerprint2.get((components)=>{
+                const val = components.map(c=>c.value);
+                const hash = Fingerprint2.x64hash128(val.join(''), 31);
+                document.getElementById('fingerprintHash').textContent = hash;
+                const Entropycomp = components.map(c=>({
+                    key: c.key,
+                    value: c.value,
+                    entropy: calcEntropy(c.value)
+
+                }));
+                const totalEntropy = Entropycomp.reduce((sum, c)=> sum + c.entropy, 0);
+                const uniquePercent = Math.min((totalEntropy/200)*100,99.9).toFixed(1);
+                document.getElementById('uniquenessScore').textContent = totalEntropy.toFixed(1);
+                    document.getElementById('totalComponents').textContent = components.length;
+                    document.getElementById('uniquenessPercent').textContent = uniquePercent + '%';
+                    const trackingRisk = totalEntropy > 80 ? 'High' : totalEntropy > 50 ? 'Medium' : 'Low';
+                    document.getElementById('trackingRisk').textContent = trackingRisk;
+
+                    createRadarChart(Entropycomp);
+                    createBarChart(Entropycomp);
+
+                    const detailsGrid = document.getElementById('detailsGrid');
+                    detailsGrid.innerHTML = '';
+
+                    const toCheck = [
+                        'userAgent', 'language', 'colorDepth', 'screenResolution',
+                        'timezone', 'platform', 'plugins', 'canvas', 'webgl',
+                        'fonts', 'audio', 'cpuClass', 'hardwareConcurrency'
+                    ];
+                    Entropycomp
+                    .filter(c=>toCheck.includes(c.key))
+                    .forEach(component=>{
+                        const card = document.createElement('div');
+                        card.className = 'detail-card';
+
+                        let disp = component.value;
+                        if(Array.isArray(disp)){
+                            disp=disp.length+' items detected';
+                        }else if(typeof disp==='string'&&disp.length>100){
+                            disp=disp.substring(0,100);
+                        }
+                        const uniqueBar = Math.min((component.entropy/16)*100, 100);
+                
+
+                    card.innerHTML = `
+                        <div class="detail-title">${formatKey(component.key)}</div>
+                        <div class="detail-value">${disp}</div>
+                        <div style="margin-top:10px; background: #e9ecef; height: 6px; border-radius: 3px; overflow: hidden;">
+                        <div style="width: ${uniqueBar}%; height:100%; background: linear-gradient(90deg, #667eea, #764ba2);"></div>
+                        </div>
+                        <div style="font-size: 11px; color: #999; margin-top: 5px;">Entropy: ${component.entropy.toFixed(2)} bits</div>
+                    `;
+
+                    detailsGrid.appendChild(card);
+                });
+                load.style.display='none';
+                result.style.display='block';
+            });
+        }else{
+            alert('Fingerprint');
+        }
+    }, 500);
+}
+
+function createRadarChart(Entropycomp) {
+            const ctx = document.getElementById('radarChart');
+            
+            if (radarChart) {
+                radarChart.destroy();
+            }
+            
+            const topComponents = Entropycomp
+                .sort((a, b) => b.entropy - a.entropy)
+                .slice(0, 8);
+            
+            radarChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: topComponents.map(c => formatKey(c.key)),
+                    datasets: [{
+                        label: 'Uniqueness Score',
+                        data: topComponents.map(c => c.entropy),
+                        backgroundColor: 'rgba(102, 126, 234, 0.2)',
+                        borderColor: 'rgba(102, 126, 234, 1)',
+                        borderWidth: 2,
+                        pointBackgroundColor: 'rgba(118, 75, 162, 1)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgba(118, 75, 162, 1)'
+                    }]
+                },
+                
+            });
+        }
+
+        function createBarChart(Entropycomp) {
+            const ctx = document.getElementById('barChart');
+            
+            if (barChart) {
+                barChart.destroy();
+            }
+            
+            const topComponents = Entropycomp
+                .sort((a, b) => b.entropy - a.entropy)
+                .slice(0, 10);
+            
+            barChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: topComponents.map(c => formatKey(c.key)),
+                    datasets: [{
+                        label: 'Entropy (bits)',
+                        data: topComponents.map(c => c.entropy),
+                        backgroundColor: topComponents.map((_, i) => {
+                            const ratio = i / topComponents.length;
+                            return `rgba(${102 + ratio * 16}, ${126 - ratio * 51}, ${234 - ratio * 72}, 0.8)`;
+                        }),
+                        borderColor: topComponents.map((_, i) => {
+                            const ratio = i / topComponents.length;
+                            return `rgb(${102 + ratio * 16}, ${126 - ratio * 51}, ${234 - ratio * 72})`;
+                        }),
+                        borderWidth: 2
+                    }]
+                },
+                
+            });
+        }
+
+        function formatKey(key) {
+            return key
+                .replace(/([A-Z])/g, ' $1')
+                .replace(/^./, str => str.toUpperCase())
+                .trim();
+        }
+
+        function regenerateFingerprint() {
+            fingerprinting();
+        }
+
+        window.onload = () => {
+            fingerprinting();
+        };
+    </script>
+</body>
+</html>
+
+
+    
