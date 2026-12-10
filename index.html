@@ -3,237 +3,158 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Browser Fingerprint Detector</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/fingerprintjs2/2.1.0/fingerprint2.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
-    
+    <title>Sanjay Jaishankar · Software Engineer</title>
+    <meta name="description" content="Sanjay Jaishankar: final-year Computer Science and Bioinformatics student building full-stack, data and machine learning projects.">
+    <meta property="og:title" content="Sanjay Jaishankar · Software Engineer">
+    <meta property="og:description" content="Full-stack, data and ML projects: forecasting APIs, browser privacy tools and NLP pipelines.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://thesanski.github.io/">
+    <meta name="theme-color" content="#0b0f14">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232f6df6'/><text x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'>SJ</text></svg>">
+    <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Browser Fingerprint Uniqueness Analyzer</h1>
-        <p class="subtitle"></p>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-        <div id="loading" class="loading">
-            <div class="spinner"></div>
-            <p>Collecting browser data...</p>
-        </div>
+    <header class="site-header">
+        <nav class="nav wrap" aria-label="Main">
+            <a class="brand" href="#top">Sanjay Jaishankar</a>
+            <ul class="nav-links">
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
 
-        <div id="result" style="display: none;">
-            <div class="uniqueness-score">
-                <div class="score-label">OVERALL UNIQUENESS SCORE</div>
-                <div class="score-value" id="uniquenessScore">--</div>
-                <div class="score-label">Total Entropy Bits</div>
+    <main id="main">
+        <!-- Hero -->
+        <section class="hero wrap" id="top">
+            <p class="eyebrow">Final-year Computer Science &amp; Bioinformatics student</p>
+            <h1>I build data-heavy software that&#39;s honest about what it knows.</h1>
+            <p class="lede">
+                Full-stack and machine learning projects: forecasting APIs with real uncertainty estimates,
+                a client-side browser privacy analyzer, and NLP pipelines. I care about clean code, tests,
+                and evaluations that would survive a code review.
+            </p>
+            <!-- TODO(Sanjay): add your university and graduation month, e.g. "University of X · graduating June 2027" -->
+            <div class="cta-row">
+                <a class="btn btn-primary" href="#projects">See projects</a>
+                <!-- TODO(Sanjay): upload your CV as resume.pdf in this repo, then uncomment:
+                <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a> -->
+                <a class="btn" href="https://github.com/TheSanSki" target="_blank" rel="noopener">GitHub</a>
+                <!-- TODO(Sanjay): add your LinkedIn URL and uncomment:
+                <a class="btn" href="https://www.linkedin.com/in/YOUR-HANDLE" target="_blank" rel="noopener">LinkedIn</a> -->
             </div>
+        </section>
 
-            <div class="stats-grid">
-                <div class="stat-box">
-                    <div class="stat-value" id="totalComponents">0</div>
-                    <div class="stat-label">Components</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-value" id="uniquenessPercent">0%</div>
-                    <div class="stat-label">Uniqueness</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-value" id="trackingRisk">Low</div>
-                    <div class="stat-label">Tracking Risk</div>
-                </div>
+        <!-- Projects -->
+        <section class="section wrap" id="projects" aria-labelledby="projects-title">
+            <h2 id="projects-title">Selected projects</h2>
+
+            <div class="projects">
+                <article class="card card-feature">
+                    <div class="card-head">
+                        <h3>Multi-Modal Stock Predictor</h3>
+                        <p class="tags">Python · FastAPI · scikit-learn · TensorFlow · GARCH · Chart.js</p>
+                    </div>
+                    <p>
+                        Full-stack forecasting dashboard. A FastAPI service trains Random Forest and LSTM models on
+                        two years of daily log returns, forecasts recursively, and wraps the forecast in a
+                        GARCH(1,1) + Monte Carlo uncertainty band. Every response includes an out-of-sample
+                        backtest against a naive baseline.
+                    </p>
+                    <ul class="points">
+                        <li>Chronological evaluation with no look-ahead, covered by unit tests</li>
+                        <li>News sentiment aligned to market-close windows with recency weighting</li>
+                        <li>Deployable to Vercel: static frontend + Python serverless API</li>
+                    </ul>
+                    <div class="links">
+                        <a href="https://github.com/TheSanSki/multi-modal-stock-market-prediction" target="_blank" rel="noopener">Code →</a>
+                        <!-- TODO(Sanjay): add live demo link once redeployed -->
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-head">
+                        <h3>FingerprintLab</h3>
+                        <p class="tags">JavaScript · Canvas API · Chart.js · Security</p>
+                    </div>
+                    <p>
+                        Shows how identifiable your browser is without cookies. Collects signals in the page,
+                        including a canvas rendering hash, scores them with published entropy measurements, and
+                        suggests mitigations. Runs 100% client-side.
+                    </p>
+                    <div class="links">
+                        <a href="https://browser-fingerprint-analyzer-rho.vercel.app" target="_blank" rel="noopener">Live demo →</a>
+                        <a href="https://github.com/TheSanSki/browser-fingerprint-analyzer" target="_blank" rel="noopener">Code →</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-head">
+                        <h3>Stock Sentiment Analyzer</h3>
+                        <p class="tags">Python · NLTK · scikit-learn · Streamlit</p>
+                    </div>
+                    <p>
+                        Tests whether today's headline sentiment predicts tomorrow's price direction. VADER
+                        scoring, leak-free features, chronological split and a majority-class baseline, with a
+                        Streamlit dashboard.
+                    </p>
+                    <div class="links">
+                        <a href="https://github.com/TheSanSki/Stock-Sentiment" target="_blank" rel="noopener">Code →</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-head">
+                        <h3>Indian Sign Language Recognition</h3>
+                        <p class="tags">Python · TensorFlow · MobileNetV2 · FastAPI</p>
+                    </div>
+                    <p>
+                        Image classifier for ISL hand signs using transfer learning on MobileNetV2: frozen-base
+                        training, then fine-tuning the top layers, with class-balancing augmentation
+                        (no horizontal flips, since mirrored signs mean different letters). Served through a FastAPI endpoint.
+                    </p>
+                    <!-- TODO(Sanjay): move the notebook to its own repo (see PR description), add the real
+                         validation accuracy, then link it here. -->
+                    <div class="links">
+                        <span class="muted">Repository coming soon</span>
+                    </div>
+                </article>
             </div>
+        </section>
 
-            <div class="fingerprint-display">
-                <div class="fingerprint-label">Your Browser Fingerprint Hash:</div>
-                <div class="fingerprint-hash" id="fingerprintHash">Calculating...</div>
-            </div>
+        <!-- Skills -->
+        <section class="section wrap" id="skills" aria-labelledby="skills-title">
+            <h2 id="skills-title">Skills</h2>
+            <dl class="skills">
+                <div><dt>Languages</dt><dd>Python, JavaScript<!-- TODO(Sanjay): add others you know well (Java, C++, SQL, TypeScript...) --></dd></div>
+                <div><dt>Backend</dt><dd>FastAPI, REST APIs, Pydantic, serverless (Vercel)</dd></div>
+                <div><dt>ML &amp; data</dt><dd>scikit-learn, TensorFlow/Keras, pandas, NumPy, NLTK, time-series evaluation</dd></div>
+                <div><dt>Frontend</dt><dd>HTML, CSS, vanilla JS, Chart.js, Streamlit</dd></div>
+                <div><dt>Practices</dt><dd>pytest, GitHub Actions CI, Git, reproducible experiments</dd></div>
+                <div><dt>Bioinformatics</dt><dd><!-- TODO(Sanjay): e.g. Biopython, sequence alignment, your capstone --> Capstone project in progress</dd></div>
+            </dl>
+            <!-- TODO(Sanjay): delete anything here you can't discuss confidently in an interview. -->
+        </section>
 
-            <div class="charts-container">
-                <div class="chart-card">
-                    <div class="chart-title">Component Uniqueness Radar</div>
-                    <canvas id="radarChart"></canvas>
-                </div>
-                <div class="chart-card">
-                    <div class="chart-title">Entropy Distribution</div>
-                    <canvas id="barChart"></canvas>
-                </div>
-            </div>
+        <!-- Contact -->
+        <section class="section wrap" id="contact" aria-labelledby="contact-title">
+            <h2 id="contact-title">Contact</h2>
+            <p>
+                I'm looking for graduate software engineering roles.
+                The best way to reach me is
+                <!-- TODO(Sanjay): replace with your professional email, e.g. <a href="mailto:you@example.com">you@example.com</a> -->
+                <a href="https://github.com/TheSanSki" target="_blank" rel="noopener">GitHub</a>.
+            </p>
+        </section>
+    </main>
 
-            <h3 style="margin-bottom: 15px; color: #333;">Detected Browser Characteristics:</h3>
-            <div class="details-grid" id="detailsGrid"></div>
+    <footer class="site-footer wrap">
+        <p>© <span id="year">2026</span> Sanjay Jaishankar · Built with plain HTML and CSS · <a href="https://github.com/TheSanSki/TheSanSki.github.io" target="_blank" rel="noopener">Source</a></p>
+    </footer>
 
-            <div style="text-align: center; margin-top: 30px;">
-                <button onclick="regenerateFingerprint()">🔄 Regenerate Analysis</button>
-            </div>
-        </div>
-    </div>
-
-    
-
-<script>
-let barChart, radarChart; 
-function calcEntropy(n){
-    const str = String(n);
-    const newchar = new Set(str).size;
-    const len = str.length;
-
-    if(Array.isArray(n)){
-        return Math.log2(n.length+1)*2;
-    }
-    return Math.min(Math.log2(newchar)*Math.log2(len + 1), 16);
-}
-
-function fingerprinting(){
-    const load = document.getElementById('loading');
-    const result = document.getElementById('result');
-    load.style.display = 'block';
-    result.style.display = 'none';
-
-
-    setTimeout(()=>{
-        if(window.Fingerprint2){
-            Fingerprint2.get((components)=>{
-                const val = components.map(c=>c.value);
-                const hash = Fingerprint2.x64hash128(val.join(''), 31);
-                document.getElementById('fingerprintHash').textContent = hash;
-                const Entropycomp = components.map(c=>({
-                    key: c.key,
-                    value: c.value,
-                    entropy: calcEntropy(c.value)
-
-                }));
-                const totalEntropy = Entropycomp.reduce((sum, c)=> sum + c.entropy, 0);
-                const uniquePercent = Math.min((totalEntropy/200)*100,99.9).toFixed(1);
-                document.getElementById('uniquenessScore').textContent = totalEntropy.toFixed(1);
-                    document.getElementById('totalComponents').textContent = components.length;
-                    document.getElementById('uniquenessPercent').textContent = uniquePercent + '%';
-                    const trackingRisk = totalEntropy > 80 ? 'High' : totalEntropy > 50 ? 'Medium' : 'Low';
-                    document.getElementById('trackingRisk').textContent = trackingRisk;
-
-                    createRadarChart(Entropycomp);
-                    createBarChart(Entropycomp);
-
-                    const detailsGrid = document.getElementById('detailsGrid');
-                    detailsGrid.innerHTML = '';
-
-                    const toCheck = [
-                        'userAgent', 'language', 'colorDepth', 'screenResolution',
-                        'timezone', 'platform', 'plugins', 'canvas', 'webgl',
-                        'fonts', 'audio', 'cpuClass', 'hardwareConcurrency'
-                    ];
-                    Entropycomp
-                    .filter(c=>toCheck.includes(c.key))
-                    .forEach(component=>{
-                        const card = document.createElement('div');
-                        card.className = 'detail-card';
-
-                        let disp = component.value;
-                        if(Array.isArray(disp)){
-                            disp=disp.length+' items detected';
-                        }else if(typeof disp==='string'&&disp.length>100){
-                            disp=disp.substring(0,100);
-                        }
-                        const uniqueBar = Math.min((component.entropy/16)*100, 100);
-                
-
-                    card.innerHTML = `
-                        <div class="detail-title">${formatKey(component.key)}</div>
-                        <div class="detail-value">${disp}</div>
-                        <div style="margin-top:10px; background: #e9ecef; height: 6px; border-radius: 3px; overflow: hidden;">
-                        <div style="width: ${uniqueBar}%; height:100%; background: linear-gradient(90deg, #667eea, #764ba2);"></div>
-                        </div>
-                        <div style="font-size: 11px; color: #999; margin-top: 5px;">Entropy: ${component.entropy.toFixed(2)} bits</div>
-                    `;
-
-                    detailsGrid.appendChild(card);
-                });
-                load.style.display='none';
-                result.style.display='block';
-            });
-        }else{
-            alert('Fingerprint');
-        }
-    }, 500);
-}
-
-function createRadarChart(Entropycomp) {
-            const ctx = document.getElementById('radarChart');
-            
-            if (radarChart) {
-                radarChart.destroy();
-            }
-            
-            const topComponents = Entropycomp
-                .sort((a, b) => b.entropy - a.entropy)
-                .slice(0, 8);
-            
-            radarChart = new Chart(ctx, {
-                type: 'radar',
-                data: {
-                    labels: topComponents.map(c => formatKey(c.key)),
-                    datasets: [{
-                        label: 'Uniqueness Score',
-                        data: topComponents.map(c => c.entropy),
-                        backgroundColor: 'rgba(102, 126, 234, 0.2)',
-                        borderColor: 'rgba(102, 126, 234, 1)',
-                        borderWidth: 2,
-                        pointBackgroundColor: 'rgba(118, 75, 162, 1)',
-                        pointBorderColor: '#fff',
-                        pointHoverBackgroundColor: '#fff',
-                        pointHoverBorderColor: 'rgba(118, 75, 162, 1)'
-                    }]
-                },
-                
-            });
-        }
-
-        function createBarChart(Entropycomp) {
-            const ctx = document.getElementById('barChart');
-            
-            if (barChart) {
-                barChart.destroy();
-            }
-            
-            const topComponents = Entropycomp
-                .sort((a, b) => b.entropy - a.entropy)
-                .slice(0, 10);
-            
-            barChart = new Chart(ctx, {
-                type: 'bar',
-                data: {
-                    labels: topComponents.map(c => formatKey(c.key)),
-                    datasets: [{
-                        label: 'Entropy (bits)',
-                        data: topComponents.map(c => c.entropy),
-                        backgroundColor: topComponents.map((_, i) => {
-                            const ratio = i / topComponents.length;
-                            return `rgba(${102 + ratio * 16}, ${126 - ratio * 51}, ${234 - ratio * 72}, 0.8)`;
-                        }),
-                        borderColor: topComponents.map((_, i) => {
-                            const ratio = i / topComponents.length;
-                            return `rgb(${102 + ratio * 16}, ${126 - ratio * 51}, ${234 - ratio * 72})`;
-                        }),
-                        borderWidth: 2
-                    }]
-                },
-                
-            });
-        }
-
-        function formatKey(key) {
-            return key
-                .replace(/([A-Z])/g, ' $1')
-                .replace(/^./, str => str.toUpperCase())
-                .trim();
-        }
-
-        function regenerateFingerprint() {
-            fingerprinting();
-        }
-
-        window.onload = () => {
-            fingerprinting();
-        };
-    </script>
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
-
-
-    
